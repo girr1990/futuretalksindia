@@ -1,175 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FutureTalksIndia | Applied AI Education, Products &amp; Research</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FutureTalksIndia | Learn AI. Use it. Build with it.</title>
+<meta name="description" content="FutureTalksIndia teaches AI in plain English and Hindi, builds real products with it like Buddy, and shares the method so your work can do the same.">
+<meta property="og:title" content="FutureTalksIndia | Learn AI. Use it. Build with it.">
+<meta property="og:description" content="Free AI lessons in English and Hindi, the Buddy app, and the LSS-AI method for teams. Made in India.">
+<meta property="og:image" content="https://futuretalksindia.com/brand-hero.jpg">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-    --cream: #fdfaf5; --cream-2: #f7f1e6; --card: #ffffff;
-    --navy: #0a1c3d; --navy-2: #142c54; --navy-soft: rgba(10,28,61,0.06);
-    --orange: #ed5407; --orange-soft: rgba(237,84,7,0.10); --gold: #f77e15;
-    --green: #1c4705; --green-soft: rgba(28,71,5,0.08);
-    --text: #1a2333; --text-dim: #5c6478; --text-faint: #8a90a0;
-    --line: #e8e2d6; --line-2: #d8d0c0;
-    --display: 'Poppins', sans-serif; --body: 'Inter', sans-serif; --label: 'Poppins', sans-serif;
+:root{
+  --navy:#0a1c3d; --navy-2:#132a55; --orange:#ed5407; --gold:#f77e15; --green:#1c4705;
+  --cream:#fdfaf5; --cream-2:#f7f1e6; --sand:#f6efe3; --card:#fff; --line:#e8e2d6; --line-2:#d8d0c0;
+  --text:#1a2333; --dim:#5c6478; --faint:#8a90a0; --text-dim:#5c6478; --label:'Poppins',sans-serif;
+  --teal:#0f766e; --teal-soft:#e6f4f1; --orange-soft:#fff1e8; --navy-soft:#eaeef7;
+  --display:'Poppins',sans-serif; --body:'Inter',sans-serif; --hi:'Noto Sans Devanagari','Poppins',sans-serif;
+  --r:18px;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: hidden; }
-body { font-family: var(--body); background: var(--cream); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
-.mono { font-family: var(--label); font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--orange); }
-nav { position: sticky; top: 0; z-index: 50; background: var(--navy); border-bottom: 3px solid var(--orange); }
-.nav-inner { max-width: 1080px; margin: 0 auto; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
-.brand-mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand-mark .mark-icon { width: 32px; height: 32px; flex-shrink: 0; }
-.brand-mark .word { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -0.3px; }
-.brand-mark .word .w1 { color: #ffffff; }
-.brand-mark .word .w2 { color: var(--gold); }
-.brand-mark .word .w3 { color: #6fcf6f; }
-.nav-links { display: flex; gap: 24px; align-items: center; }
-.nav-links a { font-family: var(--label); font-weight: 600; font-size: 12.5px; letter-spacing: 0.3px; text-transform: uppercase; color: #cdd4e3; text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover, .nav-links a.active { color: var(--gold); }
-.nav-join { padding: 7px 16px; border-radius: 6px; background: var(--orange); color: white !important; font-weight: 700 !important; transition: background .2s !important; }
-.nav-join:hover { background: #d44a06 !important; color: white !important; }
-@media (max-width: 720px) { .nav-links { gap: 14px; } .nav-links a { font-size: 11px; } .nav-join { display: none; } }
-.hero { padding: 56px 0 48px; }
-/* TWO-COLUMN HERO */
-.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-@media(max-width:860px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } }
-/* VIDEO LEFT */
-.hero-video-col { min-width: 0; }
-.hero-video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; box-shadow: 0 20px 50px rgba(10,28,61,0.18); border: 1px solid var(--line); background: var(--navy-soft); }
-.hero-video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 14px; }
-/* TICKER below video */
-.live-ticker { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; background: var(--navy-soft); border: 1px solid var(--line); margin-top: 14px; font-size: 12px; color: var(--text-dim); }
-.tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); flex-shrink: 0; animation: blink 2s infinite; }
-@keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
-#ticker-text { transition: opacity .3s; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
-#ticker-text strong { color: var(--navy); }
-/* QUICK LINKS STRIP */
-.quick-links { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 40px 0 12px; }
-.ql { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; flex-shrink: 0; }
-.ql:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(10,28,61,0.18); }
-.ql-linkedin { background: #0A66C2; color: #fff; }
-.ql-whatsapp { background: #25D366; color: #fff; }
-.ql-email { background: #EA4335; color: #fff; }
-.ql-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: #fff; }
-.ql-youtube { background: #FF0000; color: #fff; }
-/* TEXT RIGHT */
-.hero-text-col { min-width: 0; }
-/* BUDDY BETA CARD */
-.bb-visual { display: flex; align-items: center; gap: 22px; margin: 22px 0 26px; flex-wrap: wrap; }
-.bb-phone { width: 108px; height: 216px; border-radius: 20px; background: var(--navy); padding: 12px 5px 5px; box-shadow: 0 20px 40px rgba(10,28,61,0.25); flex-shrink: 0; position: relative; }
-.bb-phone::before { content: ''; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 32px; height: 4px; border-radius: 3px; background: rgba(255,255,255,0.3); }
-.bb-phone-screen { background: var(--cream); border-radius: 12px; height: 100%; overflow: hidden; }
-.bb-phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-.bb-qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.bb-qr-wrap svg { width: 84px; height: 84px; background: #fff; border-radius: 8px; padding: 6px; border: 1px solid var(--line); box-shadow: 0 8px 18px rgba(10,28,61,0.1); }
-.bb-qr-wrap span { font-family: var(--label); font-weight: 600; font-size: 10.5px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--text-faint); text-align: center; }
-/* BUDDY SECTION */
-.buddy-showcase { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-bottom: 28px; }
-@media (max-width: 720px) { .buddy-showcase { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
-.buddy-video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 20px 50px rgba(10,28,61,0.18); border: 1px solid var(--line); background: var(--navy-soft); }
-.buddy-video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 16px; }
-/* ACCORDION */
-.acc-section { border: 1px solid var(--line); border-radius: 16px; background: var(--card); margin-bottom: 16px; overflow: hidden; }
-.acc-trigger { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; background: none; border: none; text-align: left; padding: 28px 30px; cursor: pointer; font-family: inherit; }
-.acc-trigger-text .mono { display: block; margin-bottom: 10px; }
-.acc-trigger-text h2 { font-family: var(--display); font-size: clamp(20px, 3vw, 28px); font-weight: 700; color: var(--navy); letter-spacing: -0.4px; margin-bottom: 8px; }
-.acc-trigger-text p { color: var(--text-dim); font-size: 15px; max-width: 560px; }
-.acc-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--navy); color: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; line-height: 1; transition: transform .2s ease, background .2s ease, color .2s ease; }
-.acc-trigger[aria-expanded="true"] .acc-icon { background: var(--navy); color: #fff; transform: rotate(45deg); }
-.acc-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
-.acc-content[data-open="true"] { grid-template-rows: 1fr; }
-.acc-content-inner { overflow: hidden; }
-.acc-content-body { padding: 0 30px 30px; }
-@media (max-width: 640px) { .acc-trigger { padding: 22px 20px; } .acc-content-body { padding: 0 20px 24px; } }
-.hero .eyebrow { margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
-.hero .eyebrow::before { content: ''; width: 32px; height: 3px; background: var(--orange); display: inline-block; border-radius: 2px; }
-.hero h1 { font-family: var(--display); font-size: clamp(28px, 3.8vw, 50px); font-weight: 700; line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; color: var(--navy); }
-.hero h1 .accent { color: var(--orange); }
-.hero .lead { font-size: 16px; color: var(--text-dim); margin-bottom: 12px; line-height: 1.65; }
-.hero .lead b { color: var(--navy); font-weight: 700; }
-.hero .founder { font-family: var(--label); font-weight: 600; font-size: 11.5px; letter-spacing: 0.3px; color: var(--text-faint); margin-bottom: 28px; text-transform: uppercase; }
-.hero .founder b { color: var(--orange); font-weight: 700; }
-.cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-.btn { font-family: var(--label); font-weight: 600; font-size: 13px; letter-spacing: 0.3px; text-transform: uppercase; padding: 15px 26px; border-radius: 8px; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; }
-.btn-primary { background: var(--orange); color: #fff; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(237,84,7,0.3); }
-.btn-ghost { border: 2px solid var(--navy); color: var(--navy); background: transparent; }
-.btn-ghost:hover { background: var(--navy); color: #fff; }
-.btn-wa { background: #25D366; color: #fff; border: none; }
-.btn-wa:hover { background: #22c55e; transform: translateY(-2px); }
-/* SUBSCRIBE */
-.sub-band { background: linear-gradient(135deg,rgba(10,28,61,0.04),rgba(237,84,7,0.04)); border: 1px solid var(--line); border-radius: 16px; padding: 48px 40px; text-align: center; margin: 0 0 48px; }
-.sub-band .mono { display: block; margin-bottom: 12px; }
-.sub-band h2 { font-family: var(--display); font-size: clamp(22px,3vw,32px); font-weight: 700; letter-spacing: -.5px; color: var(--navy); margin-bottom: 10px; }
-.sub-band p { color: var(--text-dim); font-size: 15px; margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto; }
-.sub-form { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-.sub-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sub-input { border: 1px solid var(--line-2); border-radius: 8px; padding: 12px 14px; font-size: 14px; font-family: var(--body); outline: none; background: #fff; width: 100%; transition: border-color .15s; }
-.sub-input:focus { border-color: var(--orange); }
-.sub-input::placeholder { color: var(--text-faint); }
-.sub-note { font-size: 11px; color: var(--text-faint); }
-.sub-error { display: none; color: #b3441f; font-size: 13px; font-weight: 500; margin-top: 4px; }
-.sub-success { display: none; padding: 14px; background: var(--green-soft); border: 1px solid rgba(28,71,5,.2); border-radius: 8px; color: var(--green); font-weight: 600; margin-top: 10px; }
-.sub-success.show { display: block; }
-@media(max-width:560px) { .sub-row { grid-template-columns: 1fr; } .sub-band { padding: 32px 20px; } }
-section { padding: 64px 0; position: relative; }
-.sec-head { margin-bottom: 40px; }
-.sec-head .mono { display: block; margin-bottom: 12px; }
-.sec-head h2 { font-family: var(--display); font-size: clamp(24px, 3.6vw, 36px); font-weight: 700; letter-spacing: -0.5px; line-height: 1.15; max-width: 720px; color: var(--navy); }
-.sec-head p { color: var(--text-dim); max-width: 620px; margin-top: 12px; font-size: 16px; }
-.thesis { background: var(--navy); border-radius: 20px; padding: 56px 44px; margin: 8px 0; }
-.thesis .big { font-family: var(--display); font-size: clamp(20px, 3vw, 30px); font-weight: 600; line-height: 1.4; letter-spacing: -0.3px; color: #eef1f7; max-width: 860px; }
-.thesis .big .hl { color: var(--gold); }
-.thesis .sub { margin-top: 22px; color: #8fa0c2; font-family: var(--label); font-weight: 600; font-size: 12.5px; letter-spacing: 0.4px; text-transform: uppercase; }
-.ip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-@media (max-width: 680px) { .ip-grid { grid-template-columns: 1fr; } }
-.ip-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 30px 28px; transition: all 0.25s; }
-.ip-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 14px 32px rgba(10,28,61,0.08); }
-.ip-card .idx { font-family: var(--label); font-weight: 700; font-size: 12px; color: var(--text-faint); margin-bottom: 18px; display: flex; justify-content: space-between; }
-.ip-card .idx .tm { color: var(--orange); }
-.ip-card h3 { font-family: var(--display); font-size: 20px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; color: var(--navy); }
-.ip-card p { color: var(--text-dim); font-size: 14.5px; }
-.fw-block { border: 1px solid var(--line); border-radius: 16px; padding: 34px; margin-bottom: 18px; background: var(--card); }
-.fw-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-@media (max-width: 780px) { .fw-cols { grid-template-columns: 1fr; } }
-.fw-col { background: var(--cream-2); border-radius: 10px; padding: 14px 16px; }
-.fw-col .k { font-family: var(--label); font-weight: 700; font-size: 10.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
-.fw-col .v { font-size: 14px; color: var(--text); }
-.build-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-@media (max-width: 680px) { .build-grid { grid-template-columns: 1fr; } }
-.build-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; transition: all 0.25s; }
-.build-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 14px 32px rgba(10,28,61,0.08); }
-.build-card .tag { font-family: var(--label); font-weight: 700; font-size: 10.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--orange); padding: 4px 12px; background: var(--orange-soft); border-radius: 100px; display: inline-block; margin-bottom: 16px; }
-.build-card .tag.live { color: var(--green); background: var(--green-soft); }
-.build-card h3 { font-family: var(--display); font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
-.build-card p { color: var(--text-dim); font-size: 14.5px; margin-bottom: 14px; }
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
-@media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
-.about-text p { color: var(--text-dim); font-size: 16.5px; margin-bottom: 16px; }
-.about-text p b { color: var(--navy); font-weight: 700; }
-.facts { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.fact { background: var(--card); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.fact .k { font-family: var(--label); font-weight: 700; font-size: 10.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-faint); }
-.fact .v { font-family: var(--display); font-weight: 700; font-size: 15px; text-align: right; color: var(--navy); }
-.connect { text-align: center; background: var(--navy); padding: 80px 0; margin-top: 40px; }
-.connect h2 { font-family: var(--display); font-size: clamp(26px, 4.6vw, 44px); font-weight: 700; letter-spacing: -0.7px; margin-bottom: 18px; line-height: 1.15; color: #ffffff; }
-.connect h2 .accent { color: var(--gold); }
-.connect p { color: #b8c2d9; font-size: 16px; max-width: 520px; margin: 0 auto 34px; }
-.connect .cta-row { justify-content: center; }
-footer { background: var(--navy); padding: 26px 0; }
-.foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.foot-inner .mono { color: #6f7c96; }
-.foot-inner a { color: #cdd4e3; text-decoration: none; font-family: var(--label); font-weight: 600; font-size: 12px; letter-spacing: 0.3px; }
-.foot-inner a:hover { color: var(--gold); }
-.foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
-:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.15;letter-spacing:-.01em}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--display);padding:14px 22px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(237,84,7,.25)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-dark{background:var(--navy);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 var(--body);padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--dim)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(253,250,245,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font:800 19px/1 var(--display);color:var(--navy);letter-spacing:-.02em}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:24px;margin-left:auto;font:500 14.5px/1 var(--body);color:var(--dim)}
+.links a:hover{color:var(--navy)}
+.nav-cta{padding:11px 18px;font-size:14px}
+.menu{display:none;margin-left:auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center}
+
+/* hero */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(247,126,21,.14),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800;margin:18px 0 10px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hi-line{font:600 22px/1.4 var(--hi);color:var(--navy-2);margin-bottom:18px}
+.lead{font-size:18px;color:var(--dim);max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 22px}
+.proof{display:flex;gap:8px;flex-wrap:wrap}
+
+/* hero stack */
+.stack{position:relative;height:520px}
+.mini{position:absolute;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(10,28,61,.10);padding:18px}
+.mini .tag{font:600 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.m-academy{top:0;left:0;width:78%;}
+.m-academy .tag{color:var(--teal)}
+.m-academy h4{font:600 18px/1.3 var(--display);color:var(--navy);margin:10px 0 6px}
+.m-academy p{font-size:13.5px;color:var(--dim)}
+.reading{background:#fff8ec;border-left:3px solid var(--gold);padding:6px 10px;border-radius:6px;margin-top:10px;color:var(--text)!important}
+.player{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--teal-soft);border-radius:999px;padding:6px 12px 6px 6px}
+.play{width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+.bar{flex:1;height:4px;border-radius:4px;background:#c7e5df;position:relative}
+.bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--teal);border-radius:4px}
+.player small{font:500 12px/1 var(--body);color:var(--teal)}
+.m-buddy{top:190px;right:0;width:60%;z-index:2}
+.m-buddy .tag{color:var(--orange)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:600 11px/1 var(--display);color:#fff;margin-right:8px}
+.owe{color:var(--orange);font-weight:600}.get{color:var(--green);font-weight:600}
+.m-frame{bottom:0;left:0;width:50%;background:var(--navy);border:0;color:#cfd7ea}
+.m-frame .tag{color:var(--gold)}
+.m-frame h4{font:600 16px/1.3 var(--display);color:#fff;margin:8px 0 10px}
+.steps{display:flex;gap:4px}
+.steps span{flex:1;text-align:center;font:600 11px/1 var(--display);padding:8px 0;border-radius:8px;background:rgba(255,255,255,.08);color:#fff}
+.steps span.on{background:var(--orange)}
+
+/* sections */
+section{padding:84px 0}
+.head{max-width:640px;margin-bottom:40px}
+.head h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin:12px 0 12px}
+.head p{color:var(--dim);font-size:17px}
+
+/* three paths */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.path{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.path:hover{box-shadow:0 14px 34px rgba(10,28,61,.08);transform:translateY(-2px)}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.path h3{font-size:22px;margin-bottom:4px}
+.path .who{font:500 13px/1.4 var(--body);color:var(--faint);margin-bottom:12px}
+.path p{color:var(--dim);font-size:15px;flex:1}
+.path ul{list-style:none;margin:16px 0 22px;display:grid;gap:8px;font-size:14px}
+.path li{display:flex;gap:8px}
+.path li::before{content:"✓";color:var(--teal);font-weight:700}
+.path .go{font:600 14.5px/1 var(--display);display:inline-flex;gap:6px;align-items:center}
+
+/* academy */
+.academy{background:linear-gradient(180deg,var(--cream),var(--sand))}
+.ac-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.tracks{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.track{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px}
+.track:hover{background:var(--cream)}
+.num{font:700 15px/1 var(--display);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.track h4{font:600 16.5px/1.3 var(--display);color:var(--navy)}
+.track p{font-size:13.5px;color:var(--dim)}
+.track .meta{margin-left:auto;font:500 12.5px/1 var(--body);color:var(--faint);white-space:nowrap}
+.side{display:grid;gap:20px}
+.feature{border-radius:var(--r);padding:26px}
+.stories{background:var(--navy);color:#cfd7ea}
+.stories h3{color:#fff;font-size:21px;margin:10px 0 8px}
+.eps{display:grid;gap:8px;margin-top:16px}
+.ep{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:14px;color:#fff}
+.ep b{font:600 11px/1 var(--display);color:var(--gold);letter-spacing:.08em}
+.listen{background:#fff;border:1px solid var(--line)}
+.listen h3{font-size:19px;margin:10px 0 6px}
+.listen p{color:var(--dim);font-size:14.5px}
+
+/* buddy */
+.bd-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.phone{width:300px;margin:0 auto;background:var(--navy);border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(10,28,61,.25)}
+.screen{background:var(--cream);border-radius:32px;padding:22px 18px;min-height:540px}
+.screen .trip{font:700 20px/1.2 var(--display);color:var(--navy)}
+.screen .sub{font-size:12.5px;color:var(--faint);margin-bottom:16px}
+.tot{background:var(--orange);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px}
+.tot small{opacity:.85;font-size:12px}
+.tot div{font:700 28px/1.1 var(--display)}
+.scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:10px}
+.nova-chip{background:var(--navy-soft);border-radius:14px;padding:10px 12px;font-size:12.5px;color:var(--navy-2)}
+.missions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.mission{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px}
+.mission b{display:block;font:600 14.5px/1.3 var(--display);color:var(--navy);margin-bottom:3px}
+.mission .lock{font:600 10.5px/1 var(--display);letter-spacing:.08em;color:var(--gold);float:right}
+
+/* teams */
+.teams{background:var(--navy);color:#cfd7ea}
+.teams h2{color:#fff}.teams .head p{color:#aab5cf}
+.inst{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ins{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px}
+.ins .n{font:700 13px/1 var(--display);color:var(--gold)}
+.ins h4{font:600 17px/1.3 var(--display);color:#fff;margin:12px 0 8px}
+.ins p{font-size:14px;color:#aab5cf}
+.dmaic{display:flex;gap:6px;margin:36px 0 30px;flex-wrap:wrap}
+.dmaic span{flex:1;min-width:120px;text-align:center;padding:14px 8px;border-radius:12px;background:rgba(255,255,255,.06);font:600 14px/1.3 var(--display);color:#fff}
+.dmaic span small{display:block;font:400 12px/1.4 var(--body);color:#aab5cf;margin-top:4px}
+
+/* watch + founder */
+.wf{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.video{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#0a1c3d,#1d3a74);aspect-ratio:16/9;display:flex;align-items:flex-end;padding:22px;color:#fff}
+.video .yt{position:absolute;inset:0;margin:auto;width:72px;height:50px;border-radius:14px;background:#ff0000;display:grid;place-items:center}
+.video h4{font:600 20px/1.3 var(--display);position:relative}
+.video small{position:relative;display:block;color:#cfd7ea;font-size:13px;margin-top:4px}
+.founder{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.f-top{display:flex;gap:16px;align-items:center}
+.f-top img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.f-top b{font:600 18px/1.2 var(--display);color:var(--navy);display:block}
+.f-top span{font-size:13.5px;color:var(--faint)}
+.founder blockquote{font:500 17px/1.5 var(--display);color:var(--navy-2)}
+.creds{display:flex;gap:8px;flex-wrap:wrap}
+
+/* join */
+.join{background:var(--orange-soft);border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.join h2{font-size:clamp(26px,3vw,36px)}
+.join p{color:var(--dim);margin-top:10px}
+.form{display:flex;gap:10px;flex-wrap:wrap}
+.form input{flex:1;min-width:200px;font:15px var(--body);padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+.form small{flex-basis:100%;color:var(--faint);font-size:12.5px;padding-left:6px}
+
+
+.ql{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;flex-shrink:0}
+.ql:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(10,28,61,.18)}
+.ql-linkedin{background:#0A66C2;color:#fff}.ql-whatsapp{background:#25D366;color:#fff}.ql-email{background:#EA4335;color:#fff}
+.ql-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);color:#fff}
+.ql-youtube{background:#FF0000;color:#fff}
+.quick-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.ask-nova{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--navy);background:transparent;border:2px solid var(--navy);border-radius:12px;padding:15px 26px;cursor:pointer}
+.ask-nova svg{color:var(--navy)}
+.yt-band{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.embed{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0a1c3d;box-shadow:0 18px 40px rgba(10,28,61,.15)}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-side h2{font-size:clamp(26px,3vw,36px);margin:10px 0}
+.yt-side p{color:var(--dim)}
+.btn-yt{background:#FF0000;color:#fff;box-shadow:0 6px 18px rgba(255,0,0,.22)}
+.upnext{display:grid;gap:8px;margin:20px 0 24px}
+.upnext div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text);background:var(--cream);border-radius:12px;padding:10px 12px}
+.upnext b{font:600 10.5px/1 var(--display);letter-spacing:.08em;color:#FF0000;white-space:nowrap}
+.connect{margin-top:44px;text-align:center}
+.connect .eyebrow{display:block;margin-bottom:18px}
+.connect .ask-nova{margin-top:24px}
+.bb-show{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:8px}
+.bb-visual{display:flex;align-items:center;gap:26px;justify-content:center}
+.bb-phone{width:170px;background:var(--navy);border-radius:30px;padding:8px;box-shadow:0 22px 44px rgba(10,28,61,.22)}
+.bb-phone img{width:100%;display:block;border-radius:23px}
+.bb-qr{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bb-qr svg{width:120px;height:120px;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line);box-shadow:0 8px 18px rgba(10,28,61,.1)}
+.bb-qr span{font:600 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.missions{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.yt-band,.bb-show{grid-template-columns:1fr}.yt-band{padding:22px}.missions{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ql{width:54px;height:54px}.quick-links{gap:12px}.bb-qr svg{width:96px;height:96px}.bb-phone{width:140px}}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.cap-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.cap b{font:600 17px/1.3 var(--display);color:var(--navy);display:block;margin-bottom:6px}
+.cap p{font-size:14.5px;color:var(--dim)}
+@media (max-width:900px){.caps{grid-template-columns:1fr}}
+footer{padding:40px 0 60px;color:var(--faint);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+.foot .links{margin:0}
+
+@media (max-width:900px){
+  .links,.nav-cta{display:none}.menu{display:flex}
+  .hero{padding:36px 0 20px}
+  .hero-grid,.ac-grid,.bd-grid,.wf,.join{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+  .stack{height:430px}
+  .paths{grid-template-columns:1fr}
+  .inst{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+  .join{padding:30px 22px}
+  .bd-grid .phone{order:2}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .stack{height:auto;display:grid;gap:14px}
+  .mini{position:static;width:100%!important}
+  .m-frame{display:none}
+  .inst{grid-template-columns:1fr}
+  .missions{grid-template-columns:1fr}
+  .track .meta{display:none}
+  .phone{width:270px}
+  .ctas .btn{flex:1;justify-content:center}
+}
 /* NOVA */
 #rc-widget { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); right: calc(22px + env(safe-area-inset-right)); z-index: 200; font-family: var(--body); }
 #rc-toggle { width: 58px; height: 58px; border-radius: 50%; background: var(--orange); border: none; box-shadow: 0 10px 28px rgba(237,84,7,0.35); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
@@ -185,75 +251,108 @@ footer { background: var(--navy); padding: 26px 0; }
 .rc-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
 #rc-chat-view { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
 #rc-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.rc-msg { max-width: 85%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; }
-.rc-msg.rc-bot { background: var(--cream-2); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; }
-.rc-msg.rc-user { background: var(--orange); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
-.rc-msg.rc-loading { opacity: 0.6; font-style: italic; }
-#rc-input-row { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); flex-shrink: 0; }
-#rc-input { flex: 1; border: 1px solid var(--line-2); border-radius: 100px; padding: 10px 14px; font-size: 13.5px; font-family: var(--body); }
-#rc-input:focus { outline: none; border-color: var(--orange); }
-#rc-send { width: 38px; height: 38px; border-radius: 50%; background: var(--orange); color: #fff; border: none; cursor: pointer; font-size: 16px; flex-shrink: 0; }
-#rc-mic { width: 38px; height: 38px; border-radius: 50%; background: var(--cream-2); color: var(--navy); border: 1px solid var(--line-2); cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s, border-color .2s; }
-#rc-mic:hover { background: var(--line); }
-#rc-mic.listening { background: var(--orange); color: #fff; border-color: var(--orange); animation: mic-pulse 1.2s infinite; }
-#rc-mic[hidden], #rc-voice-toggle[hidden] { display: none; }
-@keyframes mic-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(237,84,7,0.45); } 50% { box-shadow: 0 0 0 7px rgba(237,84,7,0); } }
-#rc-voice-toggle { background: none; border: none; color: #cdd4e3; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; transition: background .2s, color .2s; flex-shrink: 0; }
-#rc-voice-toggle:hover { background: rgba(255,255,255,0.12); }
-#rc-voice-toggle[aria-pressed="true"] { color: var(--gold); }
-#rc-contact-view { padding: 16px; display: none; flex-direction: column; gap: 10px; overflow-y: auto; }
-.rc-contact-lead { font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
-#rc-contact-view input, #rc-contact-view select, #rc-contact-view textarea { border: 1px solid var(--line-2); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; font-family: var(--body); width: 100%; }
-#rc-contact-view input:focus, #rc-contact-view select:focus, #rc-contact-view textarea:focus { outline: none; border-color: var(--orange); }
-#rc-whatsapp-btn { background: #25D366; color: #fff; border: none; border-radius: 8px; padding: 12px; font-family: var(--label); font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 4px; }
-@media (max-width: 480px) { #rc-panel { right: 12px; left: 12px; width: auto; bottom: 84px; } #rc-widget { right: 16px; bottom: 16px; } }
+.sub-err{display:none;color:#b42318;font-size:13px;flex-basis:100%;padding-left:6px}
+.sub-ok{display:none;font:600 17px/1.5 var(--display);color:var(--green)}
+.sub-ok.show{display:block}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="brand-mark">
-      <svg class="mark-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="32" cy="32" r="32" fill="#0a1c3d"/>
-        <circle cx="46" cy="16" r="3.2" fill="#f7e017"/>
-        <path d="M46 16 L48 8" stroke="#f7e017" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="24" cy="26" r="6" fill="#f77e15"/>
-        <path d="M6 46 L22 26 L32 38 L42 24 L58 46 Z" fill="#1c4705"/>
-        <path d="M6 46 L58 46 L58 50 L6 50 Z" fill="#0a1c3d"/>
-      </svg>
-      <span class="word"><span class="w1">Future</span><span class="w2">Talks</span><span class="w3">India</span></span>
-    </a>
-    <div class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="https://academy.futuretalksindia.com" target="_blank" rel="noopener">Academy</a>
-      <a href="work.html">Work</a>
-      <a href="insights.html">Insights</a>
-      <a href="contact.html">Connect</a>
-      <a href="#subscribe" class="nav-join">Join Free</a>
+<header><div class="wrap"><nav>
+  <a class="logo" href="/">Future<span>Talks</span>India</a>
+  <div class="links"><a href="#academy">Academy</a><a href="#buddy">Buddy</a><a href="#teams">For teams</a><a href="#watch">YouTube</a></div>
+  <a class="btn btn-primary nav-cta" href="#join">Join the community</a>
+  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a1c3d" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav></div></header>
+
+<!-- HERO -->
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Applied AI, made in India</span>
+    <h1>Learn AI.<br>Use it.<br><em>Build with it.</em></h1>
+    <p class="hi-line">AI सीखिए, अपनी भाषा में।</p>
+    <p class="lead">FutureTalksIndia teaches AI in plain English and Hindi, builds real products with it, and shares the method so your work can do the same.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://academy.futuretalksindia.com/learn">Start learning →</a>
+      <a class="btn btn-ghost" href="#buddy">Try Buddy</a>
+      <a class="btn btn-ghost" href="#watch" style="gap:10px"><svg width="20" height="14" viewBox="0 0 576 410"><rect width="576" height="410" rx="90" fill="#FF0000"/><path d="M232 118v174l150-87z" fill="#fff"/></svg>Watch</a>
+    </div>
+    <div class="proof">
+      <span class="pill">📚 6 tracks · 48 lessons</span>
+      <span class="pill">🗣️ English &amp; हिंदी</span>
+      <span class="pill">🎧 Listen with the screen off</span>
     </div>
   </div>
-</nav>
+  <div class="stack" aria-hidden="true">
+    <div class="mini m-academy">
+      <span class="tag">Academy · Track 1, lesson 1</span>
+      <h4>What AI is, and what it isn't</h4>
+      <p class="reading">AI is software that learns patterns from examples, instead of following rules someone wrote by hand.</p>
+      <div class="player"><span class="play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></span><div class="bar"></div><small>1:42 / 4:30</small></div>
+    </div>
+    <div class="mini m-buddy">
+      <span class="tag">Buddy · Goa, 6 friends</span>
+      <div style="margin-top:10px">
+        <div class="row"><span><i class="av" style="background:#0f766e">A</i>Aarav</span><span class="get">gets ₹2,180</span></div>
+        <div class="row"><span><i class="av" style="background:#ed5407">P</i>Priya</span><span class="owe">owes ₹1,240</span></div>
+        <div class="row"><span><i class="av" style="background:#132a55">R</i>Rohan</span><span class="owe">owes ₹940</span></div>
+      </div>
+    </div>
+    <div class="mini m-frame">
+      <span class="tag">LSS-AI Framework™</span>
+      <h4>From AI idea to measured result</h4>
+      <div class="steps"><span>D</span><span>M</span><span class="on">A</span><span>I</span><span>C</span></div>
+    </div>
+  </div>
+</div></div>
 
-<div class="wrap">
-  <header class="hero">
-    <div class="hero-grid">
+<!-- THREE PATHS -->
+<section style="padding-top:40px"><div class="wrap">
+  <div class="head"><span class="eyebrow">Start where you are</span><h2>Three ways in</h2><p>Whether you are new to AI, curious what it can build, or ready to put it to work in a team.</p></div>
+  <div class="paths">
+    <a class="path" href="#academy">
+      <div class="ico" style="background:var(--teal-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></div>
+      <h3>Learn</h3><div class="who">For anyone, at any level</div>
+      <p>Short lessons in your language that you can read, listen to on a walk, and finish with a certificate.</p>
+      <ul><li>From "what is AI" to building with it</li><li>English and Hindi, with audio</li><li>Progress saved on your phone</li></ul>
+      <span class="go" style="color:var(--teal)">Open the Academy →</span>
+    </a>
+    <a class="path" href="#buddy">
+      <div class="ico" style="background:var(--orange-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ed5407" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+      <h3>Experience</h3><div class="who">See AI in a real product</div>
+      <p>Buddy keeps the family's everyday together: trips and fair splits, games for all ages, a KG Room for little ones, and private health routines.</p>
+      <ul><li>Trips and fair splits</li><li>Game Mode and KG Room</li><li>Buddy Health, on your phone</li></ul>
+      <span class="go" style="color:var(--orange)">Try Buddy →</span>
+    </a>
+    <a class="path" href="frameworks.html">
+      <div class="ico" style="background:var(--navy-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a1c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg></div>
+      <h3>Apply at work</h3><div class="who">For teams and leaders</div>
+      <p>Most companies have an AI pilot; few have AI in production. The LSS-AI Framework™ is a repeatable way to close that gap.</p>
+      <ul><li>Find the use cases worth funding</li><li>Measure what AI returns</li><li>Scale what works</li></ul>
+      <span class="go" style="color:var(--navy)">See the method →</span>
+    </a>
+  </div>
+</div></section>
 
-      <!-- LEFT: VIDEO + TICKER -->
-      <div class="hero-video-col">
-        <div class="hero-video-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/RBSzPZ_7jM8?controls=1&rel=0&modestbranding=1"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            title="FutureTalksIndia Introduction">
-          </iframe>
-        </div>
-        <div class="live-ticker">
-          <div class="tdot"></div>
-          <div id="ticker-text"><strong>New episode dropping soon</strong> &mdash; Interstellar Travel, Alien Life &amp; Life After Death</div>
-        </div>
-        <div class="quick-links">
+<!-- WATCH -->
+<section id="watch"><div class="wrap">
+  <div class="yt-band">
+    <div class="embed"><iframe src="https://www.youtube.com/embed/RBSzPZ_7jM8?controls=1&rel=0&modestbranding=1" title="AI Will Change India Forever" allow="clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="yt-side">
+      <span class="eyebrow" style="color:#e00">On YouTube</span>
+      <h2>Watch FutureTalksIndia</h2>
+      <p>Talks on where AI is taking India, how we build with it, and the big questions beyond. New episodes regularly.</p>
+      <div class="upnext">
+        <div><b>LATEST</b> AI Will Change India Forever</div>
+        <div><b>BUDDY</b> Meet Buddy, your companion</div>
+        <div><b>COMING</b> Interstellar travel, alien life &amp; life after death</div>
+      </div>
+      <a class="btn btn-yt" href="https://www.youtube.com/@futuretalks_india?sub_confirmation=1">Subscribe on YouTube</a>
+    </div>
+  </div>
+  <div class="connect">
+    <span class="eyebrow">Follow and talk to us</span>
+    <div class="quick-links">
           <a class="ql ql-linkedin" href="https://www.linkedin.com/company/futuretalksindia" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
             <svg width="28" height="28" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
           </a>
@@ -270,220 +369,111 @@ footer { background: var(--navy); padding: 26px 0; }
             <svg width="28" height="28" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6-11.4 42.9-11.4 132.3-11.4 132.3s0 89.4 11.4 132.3c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232 337.6V174.4L361 256l-129 81.6z"/></svg>
           </a>
         </div>
-        <div style="margin-top:18px; text-align:center;">
-          <button type="button" class="btn btn-ghost" onclick="document.getElementById('rc-panel').classList.add('open')">
-            <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <button type="button" class="ask-nova" onclick="document.getElementById('rc-panel').classList.add('open')"><svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="24" cy="24" r="24" fill="currentColor"/>
               <circle cx="17" cy="23" r="3" fill="var(--cream)"/>
               <circle cx="31" cy="23" r="3" fill="var(--cream)"/>
               <path d="M16 30q8 7 16 0" stroke="var(--cream)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
               <circle cx="36" cy="10" r="2.4" fill="#f7e017"/>
               <path d="M36 10 L38 4" stroke="#f7e017" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            Ask Nova
-          </button>
+            </svg> Ask Nova</button>
+  </div>
+</div></section>
+
+<!-- ACADEMY -->
+<section class="academy" id="academy"><div class="wrap">
+  <div class="head"><span class="eyebrow">Academy</span><h2>Learn AI in your language</h2><p>Six tracks, eight short lessons each. Read on your phone, or press Listen and keep going with the screen off.</p></div>
+  <div class="ac-grid">
+    <div class="tracks">
+      <a class="track" href="https://academy.futuretalksindia.com/learn/ai-for-everyone/what-ai-is"><span class="num" style="background:var(--teal-soft);color:var(--teal)">1</span><div><h4>AI for everyone</h4><p>What AI is, what it can do, and how to use it safely</p></div><span class="meta">8 lessons</span></a>
+      <a class="track" href="https://academy.futuretalksindia.com/learn/ai-at-work/emails"><span class="num" style="background:var(--orange-soft);color:var(--orange)">2</span><div><h4>AI at work</h4><p>Emails, reports, meetings and data, done better</p></div><span class="meta">8 lessons</span></a>
+      <a class="track" href="https://academy.futuretalksindia.com/learn/build-with-ai/spot-the-tool"><span class="num" style="background:var(--navy-soft);color:var(--navy)">3</span><div><h4>Build with AI</h4><p>From prompt to a small working tool</p></div><span class="meta">8 lessons</span></a>
+      <a class="track" href="https://academy.futuretalksindia.com/learn/dmaic/what-is-dmaic"><span class="num" style="background:#eef6e8;color:var(--green)">4</span><div><h4>Apply AI at work with DMAIC</h4><p>The Lean Six Sigma way to pick, test and scale AI</p></div><span class="meta">8 lessons</span></a>
+      <a class="track" href="https://academy.futuretalksindia.com/learn/ai-governance/why-governance"><span class="num" style="background:#fdf3de;color:#a15c00">5</span><div><h4>AI governance</h4><p>India's guidelines, risk and responsible use</p></div><span class="meta">8 lessons</span></a>
+      <a class="track" href="https://academy.futuretalksindia.com/learn/forward-deployed-ai/the-role"><span class="num" style="background:#f3e8ff;color:#7e22ce">6</span><div><h4>Forward deployed AI</h4><p>Take AI from demo to real use inside an organisation</p></div><span class="meta">8 lessons</span></a>
+    </div>
+    <div class="side">
+      <div class="feature stories">
+        <span class="eyebrow" style="color:var(--gold)">AI stories</span>
+        <h3>Every new tool was going to take our jobs</h3>
+        <p style="font-size:14.5px">Short stories of how India changed with each new tool, and what that tells us about AI.</p>
+        <div class="eps">
+          <a class="ep" href="https://academy.futuretalksindia.com/learn/stories/paper-to-ai"><b>EP 1</b> From paper to AI</a>
+          <a class="ep" href="https://academy.futuretalksindia.com/learn/stories/shop-goes-digital"><b>EP 2</b> The shop goes digital</a>
+          <a class="ep" href="https://academy.futuretalksindia.com/learn/stories/postcard-to-whatsapp"><b>EP 3</b> From postcard to WhatsApp</a>
         </div>
       </div>
-
-      <!-- RIGHT: STORY BRIDGE -->
-      <div class="hero-text-col">
-        <div class="eyebrow"><span class="mono">See What We're Building</span></div>
-        <h1>Not just talking about AI.<br><span class="accent">Building with it.</span></h1>
-        <p class="lead">At FutureTalksIndia, we're learning with AI, building with it, and turning ideas into useful experiences, out in the open, one product at a time.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#buddy">Meet Buddy &rarr;</a>
-        </div>
-      </div>
-
+      <a class="feature listen" href="https://academy.futuretalksindia.com/learn/ai-world" style="display:block">
+        <span class="eyebrow" style="color:var(--teal)">What's happening in AI</span>
+        <h3>The week in AI, explained simply</h3>
+        <p>A weekly refresh of what changed, who the key players are, and why it matters to you.</p>
+      </a>
     </div>
-  </header>
+  </div>
+  <div style="margin-top:28px"><a class="btn btn-dark" href="https://academy.futuretalksindia.com/learn/ai-for-everyone/what-ai-is">Start Track 1 →</a> <a class="btn btn-ghost" href="https://academy.futuretalksindia.com/learn" style="margin-left:8px">See all lessons</a></div>
+</div></section>
 
-  <!-- MEET BUDDY -->
-  <section id="buddy">
-    <div class="sec-head">
-      <span class="mono">Meet Buddy</span>
-      <h2>Your companion for the next trip.</h2>
-      <p>Plan together. Track expenses. Split smarter. Capture memories. Keep the trip together.</p>
-    </div>
-    <div class="buddy-showcase">
-      <div class="bb-visual">
-        <div class="bb-phone">
-          <div class="bb-phone-screen">
-            <img src="photos/buddy-app-screenshot.jpg" alt="Buddy app home screen showing My Finances, Events, and Trips">
-          </div>
-        </div>
-        <div class="bb-qr-wrap">
-          <svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code linking to Buddy">
+<!-- BUDDY -->
+<section id="buddy"><div class="wrap">
+  <div class="head" style="max-width:760px"><span class="eyebrow">Meet Buddy · live product</span><h2>One app for your family's everyday.</h2><p>Trips and shared expenses, bills and loans, games for all ages, a KG Room for little ones, and private health routines. Buddy is what we build when we practise what the Academy teaches.</p></div>
+  <div class="bb-show">
+    <div class="bb-visual">
+      <div class="bb-phone"><img src="photos/buddy-app-screenshot.jpg" alt="Buddy app home screen"></div>
+      <div class="bb-qr"><svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code linking to Buddy">
             <rect width="33" height="33" fill="#ffffff"/>
             <path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM13,2H14V3H13zM14,2H15V3H14zM15,2H16V3H15zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM27,2H28V3H27zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM12,3H13V4H12zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM19,3H20V4H19zM20,3H21V4H20zM21,3H22V4H21zM22,3H23V4H22zM24,3H25V4H24zM30,3H31V4H30zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM11,4H12V5H11zM15,4H16V5H15zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM22,4H23V5H22zM24,4H25V5H24zM26,4H27V5H26zM27,4H28V5H27zM28,4H29V5H28zM30,4H31V5H30zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM28,5H29V6H28zM30,5H31V6H30zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM16,6H17V7H16zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM24,6H25V7H24zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM30,6H31V7H30zM2,7H3V8H2zM8,7H9V8H8zM11,7H12V8H11zM15,7H16V8H15zM21,7H22V8H21zM24,7H25V8H24zM30,7H31V8H30zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM25,8H26V9H25zM26,8H27V9H26zM27,8H28V9H27zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM12,9H13V10H12zM15,9H16V10H15zM16,9H17V10H16zM18,9H19V10H18zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM2,10H3V11H2zM4,10H5V11H4zM6,10H7V11H6zM8,10H9V11H8zM11,10H12V11H11zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM26,10H27V11H26zM29,10H30V11H29zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM6,11H7V12H6zM10,11H11V12H10zM12,11H13V12H12zM13,11H14V12H13zM16,11H17V12H16zM17,11H18V12H17zM19,11H20V12H19zM20,11H21V12H20zM22,11H23V12H22zM24,11H25V12H24zM27,11H28V12H27zM30,11H31V12H30zM3,12H4V13H3zM4,12H5V13H4zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM15,12H16V13H15zM19,12H20V13H19zM20,12H21V13H20zM26,12H27V13H26zM28,12H29V13H28zM29,12H30V13H29zM30,12H31V13H30zM3,13H4V14H3zM4,13H5V14H4zM5,13H6V14H5zM9,13H10V14H9zM12,13H13V14H12zM14,13H15V14H14zM17,13H18V14H17zM18,13H19V14H18zM19,13H20V14H19zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM29,13H30V14H29zM3,14H4V15H3zM5,14H6V15H5zM7,14H8V15H7zM8,14H9V15H8zM11,14H12V15H11zM12,14H13V15H12zM14,14H15V15H14zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM22,14H23V15H22zM24,14H25V15H24zM27,14H28V15H27zM29,14H30V15H29zM30,14H31V15H30zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM10,15H11V16H10zM11,15H12V16H11zM14,15H15V16H14zM15,15H16V16H15zM18,15H19V16H18zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM27,15H28V16H27zM30,15H31V16H30zM4,16H5V17H4zM5,16H6V17H5zM7,16H8V17H7zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM26,16H27V17H26zM27,16H28V17H27zM29,16H30V17H29zM30,16H31V17H30zM3,17H4V18H3zM6,17H7V18H6zM7,17H8V18H7zM9,17H10V18H9zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM23,17H24V18H23zM24,17H25V18H24zM27,17H28V18H27zM29,17H30V18H29zM2,18H3V19H2zM3,18H4V19H3zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM11,18H12V19H11zM13,18H14V19H13zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM23,18H24V19H23zM24,18H25V19H24zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM5,19H6V20H5zM6,19H7V20H6zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM16,19H17V20H16zM18,19H19V20H18zM22,19H23V20H22zM23,19H24V20H23zM24,19H25V20H24zM27,19H28V20H27zM28,19H29V20H28zM30,19H31V20H30zM2,20H3V21H2zM6,20H7V21H6zM8,20H9V21H8zM11,20H12V21H11zM12,20H13V21H12zM13,20H14V21H13zM15,20H16V21H15zM19,20H20V21H19zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM30,20H31V21H30zM3,21H4V22H3zM5,21H6V22H5zM10,21H11V22H10zM11,21H12V22H11zM13,21H14V22H13zM19,21H20V22H19zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM27,21H28V22H27zM29,21H30V22H29zM2,22H3V23H2zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM11,22H12V23H11zM13,22H14V23H13zM18,22H19V23H18zM19,22H20V23H19zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM10,23H11V24H10zM12,23H13V24H12zM14,23H15V24H14zM15,23H16V24H15zM18,23H19V24H18zM19,23H20V24H19zM22,23H23V24H22zM26,23H27V24H26zM28,23H29V24H28zM29,23H30V24H29zM30,23H31V24H30zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM7,24H8V25H7zM8,24H9V25H8zM12,24H13V25H12zM14,24H15V25H14zM16,24H17V25H16zM18,24H19V25H18zM21,24H22V25H21zM22,24H23V25H22zM24,24H25V25H24zM26,24H27V25H26zM27,24H28V25H27zM29,24H30V25H29zM30,24H31V25H30zM2,25H3V26H2zM8,25H9V26H8zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM19,25H20V26H19zM22,25H23V26H22zM26,25H27V26H26zM27,25H28V26H27zM29,25H30V26H29zM30,25H31V26H30zM2,26H3V27H2zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM8,26H9V27H8zM10,26H11V27H10zM12,26H13V27H12zM13,26H14V27H13zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM19,26H20V27H19zM22,26H23V27H22zM23,26H24V27H23zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM30,26H31V27H30zM2,27H3V28H2zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM8,27H9V28H8zM11,27H12V28H11zM13,27H14V28H13zM14,27H15V28H14zM16,27H17V28H16zM21,27H22V28H21zM26,27H27V28H26zM28,27H29V28H28zM29,27H30V28H29zM30,27H31V28H30zM2,28H3V29H2zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM8,28H9V29H8zM10,28H11V29H10zM11,28H12V29H11zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM27,28H28V29H27zM30,28H31V29H30zM2,29H3V30H2zM8,29H9V30H8zM12,29H13V30H12zM13,29H14V30H13zM17,29H18V30H17zM19,29H20V30H19zM20,29H21V30H20zM22,29H23V30H22zM25,29H26V30H25zM26,29H27V30H26zM29,29H30V30H29zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM10,30H11V31H10zM11,30H12V31H11zM12,30H13V31H12zM14,30H15V31H14zM15,30H16V31H15zM16,30H17V31H16zM18,30H19V31H18zM19,30H20V31H19zM21,30H22V31H21zM22,30H23V31H22zM23,30H24V31H23zM24,30H25V31H24zM26,30H27V31H26zM29,30H30V31H29zM30,30H31V31H30z" fill="var(--navy)"/>
-          </svg>
-          <span>Scan to try Buddy</span>
-        </div>
-      </div>
-      <div class="buddy-video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/y5yDlU2dbBE?controls=1&rel=0&modestbranding=1"
-          allow="clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          title="What is Buddy?">
-        </iframe>
-      </div>
+          </svg><span>Scan to try Buddy</span></div>
     </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://buddy.futuretalksindia.com" target="_blank" rel="noopener">Explore Buddy &rarr;</a>
-    </div>
-  </section>
+    <div class="embed"><iframe src="https://www.youtube.com/embed/y5yDlU2dbBE?controls=1&rel=0&modestbranding=1" title="What is Buddy?" allow="clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  </div>
+  <h3 style="font-size:22px;margin:44px 0 6px">A few things inside</h3>
+  <p style="color:var(--dim);margin-bottom:20px">Free to start, and it works on any phone.</p>
+  <div class="caps">
+    <div class="cap"><div class="cap-ico" style="background:#eef2ff">🎲</div><b>Game Mode</b><p>Ludo, Snakes &amp; Ladders, Chess and arcade adventures, plus a Call Break scorekeeper with Buddy-Nova calling the game. Every player's name in every game.</p></div>
+    <div class="cap"><div class="cap-ico" style="background:#fff7e6">🧸</div><b>KG Room</b><p>A classroom for little ones with six corners: letters, numbers, stories, art, discovery and music. Pick a guide, earn stars, learn in English and Hindi, and play maths with Buddy Cat.</p></div>
+    <div class="cap"><div class="cap-ico" style="background:#e9f7ef">💚</div><b>Buddy Health</b><p>Family measurements and growth, meal ideas, an activity log, Gym Coach with a workout timer, daily routines and chanting with a mala counter. Private, behind a parent PIN, on your phone.</p></div>
+  </div>
+  <div class="missions">
+    <div class="mission"><b>Split a dinner</b>Try a fair split in 30 seconds</div>
+    <div class="mission"><b>Play Ludo tonight</b>The whole family, one phone</div>
+    <div class="mission"><span class="lock">PREMIUM</span><b>Settle a whole trip</b>One tap, everyone square</div>
+    <div class="mission"><span class="lock">PREMIUM</span><b>Ask Buddy-Nova anything</b>Answers beyond the basics</div>
+  </div>
+  <div class="ctas" style="margin:0"><a class="btn btn-primary" href="https://buddy.futuretalksindia.com" target="_blank" rel="noopener">Explore Buddy →</a><a class="btn btn-ghost" href="work.html">How we built it</a></div>
+</div></section>
 
-  <!-- SUBSCRIBE BAND -->
-  <div class="sub-band" id="subscribe">
-    <span class="mono">Stay in the Loop</span>
-    <h2>Get AI insights straight to you</h2>
-    <p>Weekly practical AI tips for Indian professionals &mdash; written by a practitioner, not a pundit. No spam. Ever.</p>
-    <form class="sub-form" id="sub-form" onsubmit="handleSubscribe(event)">
-      <div class="sub-row">
-        <input class="sub-input" id="sub-name" type="text" placeholder="Your name" required autocomplete="name"/>
-        <input class="sub-input" id="sub-wa" type="tel" placeholder="WhatsApp number" autocomplete="tel"/>
-      </div>
-      <input class="sub-input" id="sub-email" type="email" placeholder="Email address" required autocomplete="email"/>
-      <button type="submit" id="sub-btn" class="btn btn-primary" style="width:100%;justify-content:center">Join Free &mdash; No Spam Ever</button>
-      <p class="sub-note">Your data stays with FutureTalksIndia only. Unsubscribe anytime.</p>
-      <p class="sub-error" id="sub-error"></p>
+<!-- TEAMS -->
+<section class="teams" id="teams"><div class="wrap">
+  <div class="head"><span class="eyebrow" style="color:var(--gold)">For teams</span><h2>Everyone has an AI pilot. Few have AI in production.</h2><p>The gap isn't talent or budget. It's method: find the use cases that matter, measure what they return, and scale what works.</p></div>
+  <div class="inst">
+    <div class="ins"><span class="n">01</span><h4>LSS-AI Framework™</h4><p>DMAIC meets agentic automation, from idea to scaled, measured result.</p></div>
+    <div class="ins"><span class="n">02</span><h4>Agentic Maturity Model™</h4><p>Where your organisation sits on the path to agentic AI, and what's next.</p></div>
+    <div class="ins"><span class="n">03</span><h4>AI Value Scorecard™</h4><p>Measure what AI returns, in the language finance trusts.</p></div>
+    <div class="ins"><span class="n">04</span><h4>Use Case Heatmap™</h4><p>Find the use cases worth funding before a rupee is spent.</p></div>
+  </div>
+  <div class="ctas" style="margin-top:34px"><a class="btn btn-primary" href="contact.html">Tell us your project →</a><a class="btn" style="color:#fff;border:1.5px solid rgba(255,255,255,.25)" href="frameworks.html">Explore the frameworks</a></div>
+</div></section>
+
+<!-- JOIN -->
+<section id="join" style="padding-top:0"><div class="wrap"><div class="join">
+  <div><span class="eyebrow">Stay in the loop</span><h2 style="margin-top:10px">One practical AI tip a week</h2><p>Written by a practitioner, for Indian professionals. On WhatsApp or email, your choice.</p></div>
+  <div>
+    <form class="form" id="sub-form" onsubmit="handleSubscribe(event)">
+      <input id="sub-name" type="text" placeholder="Your name" required autocomplete="name">
+      <input id="sub-wa" type="tel" placeholder="WhatsApp number" autocomplete="tel">
+      <input id="sub-email" type="email" placeholder="Email address" required autocomplete="email">
+      <button type="submit" id="sub-btn" class="btn btn-primary">Join</button>
+      <small>Your details stay with FutureTalksIndia. Leave anytime.</small>
+      <p class="sub-err" id="sub-error"></p>
     </form>
-    <div class="sub-success" id="sub-success">&#127881; You are in! Check WhatsApp or email for a welcome message from RC.</div>
+    <div class="sub-ok" id="sub-success">🎉 You're in! Look out for a welcome message on WhatsApp or email.</div>
   </div>
+</div></div></section>
 
-  <section class="thesis">
-    <div class="big">Everyone has an AI pilot. Few have AI in production. The gap isn't talent or budget. It's <span class="hl">method</span>: a repeatable way to find the use cases that matter, measure what they return, and scale what works.</div>
-    <div class="sub">// That method has a name: the LSS-AI Framework&trade;</div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <span class="mono">Explore More</span>
-      <h2>The method, the learning, and everything else we've built</h2>
-      <p>Tap any section to open it up.</p>
-    </div>
-
-    <div class="acc-section">
-      <button class="acc-trigger" aria-expanded="false" aria-controls="acc-frameworks" id="acc-frameworks-trigger">
-        <div class="acc-trigger-text">
-          <span class="mono">Proprietary IP</span>
-          <h2>Four instruments for getting AI right</h2>
-          <p>Not theory. Operating tools, built from hands-on transformation practice.</p>
-        </div>
-        <span class="acc-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="acc-content" id="acc-frameworks" data-open="false" inert role="region" aria-labelledby="acc-frameworks-trigger">
-        <div class="acc-content-inner">
-          <div class="acc-content-body">
-            <div class="ip-grid">
-              <div class="ip-card"><div class="idx"><span>01</span><span class="tm">&trade;</span></div><h3>LSS-AI Framework</h3><p>DMAIC meets agentic automation. Takes AI from idea to scaled, measured outcome.</p></div>
-              <div class="ip-card"><div class="idx"><span>02</span><span class="tm">&trade;</span></div><h3>Agentic Maturity Model</h3><p>Know exactly where your org sits on the path to agentic AI, and what's next.</p></div>
-              <div class="ip-card"><div class="idx"><span>03</span><span class="tm">&trade;</span></div><h3>AI Value Scorecard</h3><p>Stop guessing at ROI. Measure what AI returns, in the language finance trusts.</p></div>
-              <div class="ip-card"><div class="idx"><span>04</span><span class="tm">&trade;</span></div><h3>Use Case Heatmap</h3><p>Find the use cases worth funding before a rupee is spent.</p></div>
-            </div>
-            <div style="margin-top:28px;"><a class="btn btn-ghost" href="frameworks.html">Explore all frameworks &rarr;</a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="acc-section">
-      <button class="acc-trigger" aria-expanded="false" aria-controls="acc-academy" id="acc-academy-trigger">
-        <div class="acc-trigger-text">
-          <span class="mono">Academy</span>
-          <h2>Come learn how it's built</h2>
-          <p>Join the open YouTube call or the live cohort to see the frameworks above applied step by step, on real products, not slides.</p>
-        </div>
-        <span class="acc-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="acc-content" id="acc-academy" data-open="false" inert role="region" aria-labelledby="acc-academy-trigger">
-        <div class="acc-content-inner">
-          <div class="acc-content-body">
-            <div class="cta-row">
-              <a class="btn btn-primary" href="https://academy.futuretalksindia.com" target="_blank" rel="noopener">Visit the Academy &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="acc-section">
-      <button class="acc-trigger" aria-expanded="false" aria-controls="acc-build" id="acc-build-trigger">
-        <div class="acc-trigger-text">
-          <span class="mono">What We Build</span>
-          <h2>We don't just talk AI. We build it.</h2>
-          <p>Working products and tools, built by directing AI with deep domain expertise.</p>
-        </div>
-        <span class="acc-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="acc-content" id="acc-build" data-open="false" inert role="region" aria-labelledby="acc-build-trigger">
-        <div class="acc-content-inner">
-          <div class="acc-content-body">
-            <div class="build-grid">
-              <div class="build-card"><span class="tag live">Live Product</span><h3>Buddy</h3><p>Fairness-based group expense splitting, built and tested on a real 15-person trip.</p></div>
-              <div class="build-card"><span class="tag">Content System</span><h3>Daily Post Engine</h3><p>Turns thinking into reel-ready cards with captions and posting strategy built in.</p></div>
-            </div>
-            <div style="margin-top:28px;"><a class="btn btn-ghost" href="work.html">See everything we've built &rarr;</a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="acc-section" id="about">
-      <button class="acc-trigger" aria-expanded="false" aria-controls="acc-about" id="acc-about-trigger">
-        <div class="acc-trigger-text">
-          <span class="mono">About</span>
-          <h2>Discipline over hype</h2>
-          <p>Who we are, and why we work the way we do.</p>
-        </div>
-        <span class="acc-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="acc-content" id="acc-about" data-open="false" inert role="region" aria-labelledby="acc-about-trigger">
-        <div class="acc-content-inner">
-          <div class="acc-content-body">
-            <div class="about-grid">
-              <div class="about-text">
-                <p>FutureTalksIndia is an applied AI education company built on a simple belief: <b>process discipline is what separates AI that ships from AI that demos.</b></p>
-                <p>Built by RC. Grounded in Lean Six Sigma discipline and a personal practice of stillness and focus (Inner Engineering, Shambhavi), FutureTalksIndia is built the same way: no noise, no shortcuts, just what works.</p>
-              </div>
-              <div class="facts">
-                <div class="fact"><span class="k">Founded</span><span class="v">2026, Bengaluru</span></div>
-                <div class="fact"><span class="k">Founder</span><span class="v">RC</span></div>
-                <div class="fact"><span class="k">Certification</span><span class="v">LSS Black Belt, MBA in Analytics and Data Science</span></div>
-                <div class="fact"><span class="k">Focus</span><span class="v">Education, Products, Research</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<section class="connect">
-  <div class="wrap">
-    <h2>Building the future of work?<br><span class="accent">Let's compare notes.</span></h2>
-    <p>We write about building real things with AI, reinvention, and the method behind making it all work. Follow along if that's your fight too.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://www.linkedin.com/company/futuretalksindia" target="_blank" rel="noopener">Follow on LinkedIn &rarr;</a>
-      <a class="btn btn-ghost" href="contact.html" style="color:white;border-color:rgba(255,255,255,0.4)">Get in touch</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot-inner">
-    <span class="mono">&copy; FutureTalksIndia Private Limited. All rights reserved.</span>
-    <div class="foot-links">
-      <a href="mailto:futuretalks.india@gmail.com">Email</a>
-      <a href="https://wa.me/919008020176" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://www.linkedin.com/company/futuretalksindia" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-      <a href="https://www.instagram.com/futuretalksindia" target="_blank" rel="noopener">Instagram &#8599;</a>
-      <a href="https://www.youtube.com/@futuretalks_india" target="_blank" rel="noopener">YouTube &#8599;</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap foot">
+  <span><b style="color:var(--navy)">FutureTalksIndia</b> · Applied AI education, products and research · India</span>
+  <div class="links" style="display:flex;gap:10px 18px;flex-wrap:wrap"><a href="#academy">Academy</a><a href="#buddy">Buddy</a><a href="#teams">For teams</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+</div></footer>
 
 <!-- NOVA WIDGET -->
 <div id="rc-widget">
@@ -521,7 +511,7 @@ footer { background: var(--navy); padding: 26px 0; }
       <button class="rc-tab" data-tab="contact">Get in touch</button>
     </div>
     <div id="rc-chat-view">
-      <div id="rc-messages"><div class="rc-msg rc-bot">Hi, I'm Nova. Ask me anything about FutureTalksIndia, Buddy, or our frameworks.</div></div>
+      <div id="rc-messages"><div class="rc-msg rc-bot">Hi, I'm Nova. Ask me anything about FutureTalksIndia, the Academy, Buddy or our frameworks.</div></div>
       <div id="rc-input-row">
         <button id="rc-mic" type="button" aria-label="Speak your question" aria-pressed="false" title="Speak instead of typing" hidden>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
@@ -536,6 +526,7 @@ footer { background: var(--navy); padding: 26px 0; }
       <input id="rc-phone" type="text" placeholder="Phone or email" />
       <select id="rc-interest">
         <option value="">What are you interested in?</option>
+        <option value="Academy">Academy</option>
         <option value="Buddy app">Buddy app</option>
         <option value="Frameworks and training">Frameworks and training</option>
         <option value="General question">General question</option>
@@ -547,20 +538,6 @@ footer { background: var(--navy); padding: 26px 0; }
 </div>
 
 <script>
-// TICKER
-var TICKS = [
-  '<strong>New episode dropping soon</strong> \u2014 Interstellar Travel, Alien Life & Life After Death',
-  '<strong>Buddy is live</strong> \u2014 smart expense splitting for group trips',
-  '<strong>Weekly AI tips</strong> \u2014 subscribe above to get them on WhatsApp'
-];
-var ti = 0;
-setInterval(function() {
-  ti = (ti + 1) % TICKS.length;
-  var el = document.getElementById('ticker-text');
-  el.style.opacity = '0';
-  setTimeout(function() { el.innerHTML = TICKS[ti]; el.style.opacity = '1'; }, 300);
-}, 5000);
-
 // VISITOR TRACKING
 (function() {
   try {
@@ -632,27 +609,16 @@ function showError(msg) {
   var errEl = document.getElementById('sub-error');
   errEl.textContent = msg;
   errEl.style.display = 'block';
-  btn.innerHTML = 'Join Free &mdash; No Spam Ever';
+  btn.innerHTML = 'Join';
   btn.disabled = false;
 }
 
 function showSuccess(name) {
   document.getElementById('sub-success').classList.add('show');
   document.getElementById('sub-form').style.display = 'none';
-  var msg = encodeURIComponent('Hi RC! I just subscribed on futuretalksindia.com. I am ' + name + ' and I want to learn AI practically. Looking forward to the content!');
+  var msg = encodeURIComponent('Hi FutureTalksIndia! I just subscribed on futuretalksindia.com. I am ' + name + ' and I want to learn AI practically.');
   setTimeout(function() { window.open('https://wa.me/919008020176?text=' + msg, '_blank'); }, 1500);
 }
-
-// ACCORDION (Explore More)
-document.querySelectorAll('.acc-trigger').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var expanded = btn.getAttribute('aria-expanded') === 'true';
-    var content = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.setAttribute('aria-expanded', String(!expanded));
-    content.dataset.open = String(!expanded);
-    content.inert = expanded;
-  });
-});
 
 // NOVA WIDGET
 (function(){
