@@ -10,7 +10,7 @@ Official website for FutureTalksIndia — what India, and normal people, can bui
 - `contact.html` — Get in touch
 - `admin-leads.html` — Internal dashboard for viewing and managing leads captured across the site (Supabase-backed, not linked from public nav)
 - `privacy.html` — Privacy policy
-- `photos/` — Founder photos
+- `photos/` — Site images (Buddy app screenshot)
 - `netlify/functions/` — Serverless backend (Nova chatbot, OTP verification, lead capture/subscribe, lead admin APIs)
 - `netlify.toml` — Netlify configuration
 - `docs/PROJECT_CONTEXT.md` — Steering doc every AI assistant should read first before editing this repo
@@ -32,5 +32,5 @@ Leads and subscribers are stored in Supabase (`ft_leads` table), written to via 
 - buddy.futuretalksindia.com (Buddy app)
 - academy.futuretalksindia.com (Academy, separate repo)
 
-## Founder
-RC — futuretalks.india@gmail.com
+## Contact
+futuretalks.india@gmail.com
