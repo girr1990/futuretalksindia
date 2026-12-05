@@ -52,12 +52,13 @@ FutureTalksIndia has killed all enterprise-consulting language and framing, site
 - **Products** (Buddy, and whatever ships after it) are the proof. They are real things built for real use, and the small revenue or interest they generate funds infrastructure costs, not the other way around.
 - **Education content** (the cohort, YouTube, insights/LinkedIn writing) is the teaching layer. It exists to show, step by step, how the products were actually built, so a normal person can go do the same thing.
 - **Buddy is the flagship proof product.** It is the concrete example that grounds every abstract claim: this is what "building with AI" looks like when it is real, shipped, and used by actual people, not a slide.
-- **RC (the founder) is a practitioner sharing his build process**, not a consultant selling a transformation methodology to enterprises. Any copy that reads as "here's how to sell this to your enterprise" is off-strategy. Copy should read as "here's how I built this, you can too."
+- **FutureTalksIndia is a practitioner sharing its build process**, not a consultant selling a transformation methodology to enterprises. Any copy that reads as "here's how to sell this to your enterprise" is off-strategy. Copy should read as "here's how we built this, you can too."
 
 **What this means for future edits:**
 
 - Do not reintroduce enterprise-consulting language (CFO/CTO pitches, "transformation leader" career framing, "your enterprise," consulting-services positioning) anywhere on the site.
-- The four proprietary frameworks (LSS-AI Framework, Agentic Maturity Model, AI Value Scorecard, Use Case Heatmap) stay, but are framed as "how we build," RC's own operating method, never as a service sold to enterprises.
+- The four proprietary frameworks (LSS-AI Framework, Agentic Maturity Model, AI Value Scorecard, Use Case Heatmap) stay, but are framed as "how we build," our own operating method, never as a service sold to enterprises.
 - The LSS-AI Black Belt cohort is no longer managed on this site. Its dedicated landing page (`lssai-blackbelt.html`) was retired and now 301-redirects to Academy — do not recreate a cohort registration flow here; route people to Academy instead.
 - Academy (academy.futuretalksindia.com) is a separate site/repo that owns all cohort and learning content management going forward; Frameworks is demoted from primary site navigation to a section within the homepage narrative.
-- When in doubt, ask: "would this line make sense in a founder's personal build log?" If the answer is no, and it only makes sense in an enterprise sales deck, rewrite it.
+- When in doubt, ask: "would this line make sense in our build log?" If the answer is no, and it only makes sense in an enterprise sales deck, rewrite it.
+- Don't name individual people (founder, team members) anywhere on the public site, in Nova's prompt, or in files the site serves. Location is "India".
