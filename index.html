@@ -215,6 +215,10 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:14px}
 
 @media (max-width:900px){
   .links,.nav-cta{display:none}.menu{display:flex}
+  nav.open{flex-wrap:wrap;height:auto;padding:14px 0 18px;row-gap:14px}
+  nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;margin:0}
+  nav.open .links a{padding:12px 2px;border-top:1px solid var(--line);font-size:16px}
+  nav.open .nav-cta{display:inline-flex;order:4;width:100%;justify-content:center}
   .hero{padding:36px 0 20px}
   .hero-grid,.ac-grid,.bd-grid,.wf,.join{grid-template-columns:1fr}
   .hero-grid{gap:36px}
@@ -262,7 +266,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:14px}
   <a class="logo" href="/">Future<span>Talks</span>India</a>
   <div class="links"><a href="#academy">Academy</a><a href="#buddy">Buddy</a><a href="#teams">For teams</a><a href="#watch">YouTube</a></div>
   <a class="btn btn-primary nav-cta" href="#join">Join the community</a>
-  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a1c3d" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a1c3d" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav></div></header>
 
 <!-- HERO -->
@@ -471,7 +475,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:14px}
 </div></div></section>
 
 <footer><div class="wrap foot">
-  <span><b style="color:var(--navy)">FutureTalksIndia</b> · Applied AI education, products and research · India</span>
+  <span><b style="color:var(--navy)">FutureTalksIndia</b> · Applied AI education, products and research · India<br><small>&copy; FutureTalksIndia Private Limited. All rights reserved.</small></span>
   <div class="links" style="display:flex;gap:10px 18px;flex-wrap:wrap"><a href="#academy">Academy</a><a href="#buddy">Buddy</a><a href="#teams">For teams</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
 </div></footer>
 
@@ -764,6 +768,16 @@ function showSuccess(name) {
       })
     }).catch(function(){});
   });
+})();
+</script>
+<script>
+/* Mobile menu: the button shows the nav links and the Join button on small screens */
+(function(){
+  var nav=document.querySelector("header nav"), btn=nav&&nav.querySelector(".menu");
+  if(!btn) return;
+  function set(open){ nav.classList.toggle("open",open); btn.setAttribute("aria-expanded",open?"true":"false"); }
+  btn.addEventListener("click",function(){ set(!nav.classList.contains("open")); });
+  nav.querySelectorAll(".links a,.nav-cta").forEach(function(a){ a.addEventListener("click",function(){ set(false); }); });
 })();
 </script>
 </body>
