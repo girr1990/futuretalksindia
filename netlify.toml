@@ -52,3 +52,10 @@
   to = "/404"
   status = 404
   force = true
+
+# The build runs npm install in the published folder, so hide its output too.
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/404"
+  status = 404
+  force = true
