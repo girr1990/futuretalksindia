@@ -5,6 +5,7 @@ Official website for FutureTalksIndia — what India, and normal people, can bui
 ## What's here
 - `index.html` — Main website, with a Buddy private-beta hero and an Academy teaser
 - `frameworks.html` — The four LSS-AI frameworks, framed as how we build, not sold as enterprise consulting
+- `buddy.html`: Buddy showcase: what's inside, the build log (releases, tests, milestones) and habits students can copy
 - `work.html` — Product inventory: Buddy, STS Community Hub, One STS, content-system tools, React apps, and the tech stack
 - `insights.html` — Writing on AI, reinvention, and method
 - `contact.html` — Get in touch

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buddy | FutureTalksIndia</title>
+<meta name="description" content="Buddy is FutureTalksIndia's flagship app: trips and fair splits, family games, a KG Room and private health routines. Here is what it does and how it was built with AI.">
+<meta property="og:title" content="Buddy | Built with AI, used every day">
+<meta property="og:description" content="One app for your family's everyday, and the build log of how it was made with AI.">
+<meta property="og:image" content="https://futuretalksindia.com/brand-hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same brand tokens as index.html */
+:root{
+  --navy:#0a1c3d; --navy-2:#132a55; --orange:#ed5407; --gold:#f77e15; --green:#1c4705;
+  --cream:#fdfaf5; --line:#e8e2d6; --text:#1a2333; --dim:#5c6478; --faint:#8a90a0;
+  --teal:#0f766e; --orange-soft:#fff1e8; --navy-soft:#eaeef7;
+  --display:'Poppins',sans-serif; --body:'Inter',sans-serif; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.15;letter-spacing:-.01em}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--display);padding:14px 22px;border-radius:999px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(237,84,7,.25)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 var(--body);padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--dim)}
+section{padding:84px 0}
+.head{max-width:680px;margin-bottom:40px}
+.head h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin:12px 0}
+.head p{color:var(--dim);font-size:17px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(253,250,245,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font:800 19px/1 var(--display);color:var(--navy);letter-spacing:-.02em}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:24px;margin-left:auto;font:500 14.5px/1 var(--body);color:var(--dim)}
+.links a:hover,.links a[aria-current]{color:var(--navy)}
+
+/* hero */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(247,126,21,.14),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,60px);font-weight:800;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.lead{font-size:18px;color:var(--dim);max-width:540px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 22px}
+.proof{display:flex;gap:8px;flex-wrap:wrap}
+.phone{width:280px;margin:0 auto;background:var(--navy);border-radius:42px;padding:10px;box-shadow:0 30px 60px rgba(10,28,61,.25)}
+.phone img{width:100%;display:block;border-radius:33px}
+
+/* features */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.cap-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.cap b{font:600 17px/1.3 var(--display);color:var(--navy);display:block;margin-bottom:6px}
+.cap p{font-size:14.5px;color:var(--dim)}
+
+/* build log */
+.log{background:var(--navy);color:#cfd7ea}
+.log h2,.log h3{color:#fff}
+.log .head p{color:#aab5cf}
+.log .eyebrow{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px}
+.stat b{display:block;font:800 34px/1 var(--display);color:#fff;margin-bottom:8px}
+.stat span{font-size:14px;color:#aab5cf}
+.timeline{list-style:none;border-left:2px solid rgba(255,255,255,.15);margin-left:8px}
+.timeline li{position:relative;padding:0 0 26px 26px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.timeline li:last-child{padding-bottom:0}
+.timeline time{font:600 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.timeline h3{font-size:18px;margin:6px 0 4px}
+.timeline p{font-size:14.5px;color:#aab5cf;max-width:640px}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.lesson .n{font:700 13px/1 var(--display);color:var(--orange)}
+.lesson h3{font-size:18px;margin:12px 0 8px}
+.lesson p{font-size:14.5px;color:var(--dim)}
+
+/* next */
+.next{background:var(--orange-soft);border-radius:28px;padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.next h2{font-size:clamp(26px,3vw,36px)}
+.next p{color:var(--dim);margin-top:10px}
+.next .ctas{margin:0;justify-content:flex-end}
+
+footer{padding:40px 0 60px;color:var(--faint);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+.foot .links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:0}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero{padding:36px 0 20px}
+  .hero-grid,.next{grid-template-columns:1fr}
+  .caps,.lessons{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+  .next{padding:30px 22px}
+  .next .ctas{justify-content:flex-start}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .phone{width:240px}
+  .ctas .btn{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <a class="logo" href="/">Future<span>Talks</span>India</a>
+  <div class="links"><a href="/#academy">Academy</a><a href="buddy.html" aria-current="page">Buddy</a><a href="work.html">Work</a><a href="/#watch">YouTube</a></div>
+</nav></div></header>
+
+<!-- HERO: what Buddy is, and one clear action -->
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Our flagship build · live</span>
+    <h1>Buddy: one app for your <em>family's everyday.</em></h1>
+    <p class="lead">Trips and fair splits, games for all ages, a KG Room for little ones, and private health routines. We built it by directing AI, and we share how, so you can build your own.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://buddy.futuretalksindia.com" target="_blank" rel="noopener">Open Buddy →</a>
+      <a class="btn btn-ghost" href="#build-log">See how it was built</a>
+    </div>
+    <div class="proof">
+      <span class="pill">📱 Works on any phone</span>
+      <span class="pill">🆓 Free to start</span>
+      <span class="pill">🗣️ English &amp; हिंदी</span>
+    </div>
+  </div>
+  <div class="phone"><img src="photos/buddy-app-screenshot.jpg" alt="Buddy app home screen"></div>
+</div></div>
+
+<!-- WHAT'S INSIDE -->
+<section id="inside"><div class="wrap">
+  <div class="head"><span class="eyebrow">What's inside</span><h2>Made for the things families actually do together.</h2></div>
+  <div class="caps">
+    <div class="cap"><div class="cap-ico" style="background:#fff1e8">🧳</div><b>Trips and fair splits</b><p>Plan a trip or event, scan receipts, and split costs by who actually ate, drank and opted in. Tell Buddy about a trip and it sets it up for you.</p></div>
+    <div class="cap"><div class="cap-ico" style="background:#eef2ff">🎲</div><b>Game Mode</b><p>Ludo, Snakes &amp; Ladders, Chess and arcade adventures, plus a Call Break scorekeeper. The whole family on one phone.</p></div>
+    <div class="cap"><div class="cap-ico" style="background:#fff7e6">🧸</div><b>KG Room</b><p>A classroom for little ones: letters and phonics, numbers, stories, art and music, in English and Hindi, with stars to earn.</p></div>
+    <div class="cap"><div class="cap-ico" style="background:#e9f7ef">💚</div><b>Buddy Health</b><p>Family measurements, meals, activity, a workout timer and daily routines. Private, behind a parent PIN, on your phone.</p></div>
+    <div class="cap"><div class="cap-ico" style="background:#eaeef7">🎉</div><b>Events and birthdays</b><p>Invitations and RSVPs, co-planners, guests from your contacts, and gentle nudges for people who haven't replied.</p></div>
+    <div class="cap"><div class="cap-ico" style="background:#e6f4f1">💬</div><b>Ask Buddy</b><p>A built-in assistant for your trips, events and money questions, and you can rate its answers so it keeps getting better.</p></div>
+  </div>
+</div></section>
+
+<!-- BUILD LOG: real numbers and milestones from Buddy's changelog -->
+<section class="log" id="build-log"><div class="wrap">
+  <div class="head"><span class="eyebrow">Build log</span><h2>Five months, shipped in the open.</h2><p>Buddy wasn't written line by line. It was built by directing AI with clear judgment about what's worth building, then testing it with real families.</p></div>
+  <div class="stats">
+    <div class="stat"><b>116</b><span>releases since July 2026</span></div>
+    <div class="stat"><b>5</b><span>months from first build to today</span></div>
+    <div class="stat"><b>98</b><span>automated test files checking it</span></div>
+    <div class="stat"><b>15</b><span>people on a live trip it split</span></div>
+  </div>
+  <ol class="timeline">
+    <li><time>July 2026</time><h3>The foundation</h3><p>Version 1.0: the platform Buddy runs on, built as an app you open from a link, with no app store needed.</p></li>
+    <li><time>September 2026</time><h3>Out of beta, and more than trips</h3><p>Buddy 1.1 left beta. Within a week it added game night, the KG Room and Buddy Health.</p></li>
+    <li><time>November 2026</time><h3>Straight in, no sign-up wall</h3><p>New visitors land on Home and can plan, split or play straight away. Buddy asks to save an account only once there's something to keep.</p></li>
+    <li><time>December 2026</time><h3>Tell Buddy, and it does it</h3><p>Describe a trip in your own words and Buddy creates it. Events, birthdays and support became conversations too.</p></li>
+  </ol>
+</div></section>
+
+<!-- WHAT YOU CAN COPY -->
+<section id="copy"><div class="wrap">
+  <div class="head"><span class="eyebrow">What you can copy</span><h2>Three habits behind Buddy that work for any build.</h2></div>
+  <div class="lessons">
+    <div class="lesson"><span class="n">01</span><h3>Free first, paid AI last</h3><p>Answer what you can on the phone itself, with simple rules and saved data. Call a paid AI model only when nothing else can answer. Costs stay low as people join.</p></div>
+    <div class="lesson"><span class="n">02</span><h3>Test before every release</h3><p>Each change ships with tests that open the real app in a phone-sized browser and check it works. AI writes fast; tests are how you know it wrote the right thing.</p></div>
+    <div class="lesson"><span class="n">03</span><h3>Watch real people, then fix</h3><p>Ship small, see what people actually do, and adjust. If a pop-up asks for something before people have seen the app work, move it later.</p></div>
+  </div>
+</div></section>
+
+<!-- NEXT STEPS -->
+<section style="padding-top:0"><div class="wrap"><div class="next">
+  <div><span class="eyebrow">Your turn</span><h2 style="margin-top:10px">Try Buddy, then learn to build your own.</h2><p>The Academy teaches the same method step by step, in English and Hindi.</p></div>
+  <div class="ctas">
+    <a class="btn btn-primary" href="https://buddy.futuretalksindia.com" target="_blank" rel="noopener">Open Buddy →</a>
+    <a class="btn btn-ghost" href="https://academy.futuretalksindia.com/learn">Start learning</a>
+  </div>
+</div></div></section>
+
+<footer><div class="wrap foot">
+  <span><b style="color:var(--navy)">FutureTalksIndia</b> · Applied AI education, products and research · India</span>
+  <div class="links"><a href="/#academy">Academy</a><a href="buddy.html">Buddy</a><a href="work.html">Work</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+  <span>© FuturetalksIndia Private Limited</span>
+</div></footer>
+
+</body>
+</html>
