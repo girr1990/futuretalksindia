@@ -100,6 +100,16 @@ section { padding: 64px 0; position: relative; }
 .build-note { margin-top: 28px; padding: 24px 28px; border-left: 4px solid var(--orange); background: var(--cream-2); border-radius: 0 12px 12px 0; }
 .build-note p { font-size: 15.5px; color: var(--text); }
 .build-note p b { color: var(--orange); }
+.stack-figure { margin: 0 0 40px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.stack-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.stack-figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.stack-figure figcaption { margin-top: 14px; color: var(--text-dim); font-size: 14.5px; max-width: 720px; }
+.sub-head { font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--navy); margin: 44px 0 18px; letter-spacing: -0.2px; }
+.build-steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 12px; }
+.build-steps li { counter-increment: step; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px 18px 64px; color: var(--text-dim); font-size: 15px; }
+.build-steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-soft); color: var(--orange); font-family: var(--label); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.build-steps .when { display: block; font-family: var(--label); font-weight: 700; font-size: 10.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+.build-steps b { color: var(--navy); }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
 @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
 .about-text p { color: var(--text-dim); font-size: 16.5px; margin-bottom: 16px; }
@@ -217,6 +227,7 @@ footer { background: var(--navy); padding: 26px 0; }
                 <h3>Buddy</h3>
                 <p>Fairness-based group expense splitting for trips. AI receipt scanning, budget planning, and a splitting engine that accounts for who actually drank, ate, and opted in. Tested live on a 15-person trip to Bheemeshwari.</p>
                 <a class="link" href="https://buddy.futuretalksindia.com" target="_blank" rel="noopener">buddy.futuretalksindia.com &#8599;</a>
+                <a class="link" href="#how-buddy-was-built" style="margin-left:14px">How it was built &#8595;</a>
             </div>
             <div class="build-card">
                 <span class="tag live">Live</span>
@@ -234,6 +245,120 @@ footer { background: var(--navy); padding: 26px 0; }
                 <p>Conversations on AI, reinvention, and what it actually takes to build, recorded and shipped the same way everything else here is: in the open, one episode at a time.</p>
                 <a class="link" href="https://ftistudio.netlify.app" target="_blank" rel="noopener">ftistudio.netlify.app &#8599;</a>
             </div>
+        </div>
+    </section>
+
+    <section id="how-buddy-was-built">
+        <div class="sec-head">
+            <span class="mono">How Buddy Was Built</span>
+            <h2>The stack under a real app</h2>
+            <p>Buddy was built by directing AI, not by writing code line by line. Here is every piece it runs on, what each one does, and the order we built it in, so you can build something like it too.</p>
+        </div>
+
+        <figure class="stack-figure">
+            <div class="stack-scroll">
+            <svg viewBox="0 0 760 500" role="img" aria-labelledby="stack-title stack-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="stack-title">How Buddy's stack fits together</title>
+                <desc id="stack-desc">Build tools: ChatGPT refines prompts for Claude Code, which writes the code into a GitHub repo. A push to main publishes the app on Netlify. People's phones load the app from Netlify, use Cloudflare for the domain and human check, and send every data and AI request to Supabase. Supabase holds the keys and calls Google Gemini for AI, Razorpay for payments, and helpers for maps, email and push.</desc>
+                <defs>
+                    <marker id="stack-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a90a0"/></marker>
+                </defs>
+                <g font-family="Inter, sans-serif" text-anchor="middle">
+                    <rect x="24" y="24" width="192" height="308" rx="12" fill="#f7f1e6" stroke="#d8d0c0"/>
+                    <text x="40" y="46" text-anchor="start" font-family="Poppins, sans-serif" font-weight="700" font-size="11" letter-spacing="1" fill="#ed5407">BUILD TOOLS</text>
+
+                    <rect x="40" y="60" width="160" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="120" y="84" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">ChatGPT</text>
+                    <text x="120" y="102" font-size="11.5" fill="#5c6478">prompts, second opinion</text>
+
+                    <rect x="40" y="164" width="160" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="120" y="188" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">Claude Code</text>
+                    <text x="120" y="206" font-size="11.5" fill="#5c6478">writes the code</text>
+
+                    <rect x="40" y="260" width="160" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="120" y="284" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">GitHub</text>
+                    <text x="120" y="302" font-size="11.5" fill="#5c6478">the source of truth</text>
+
+                    <rect x="372" y="60" width="240" height="56" rx="8" fill="#0a1c3d"/>
+                    <text x="492" y="84" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#fff">People's phones</text>
+                    <text x="492" y="102" font-size="11.5" fill="#cdd4e3">Buddy web app, installed as a PWA</text>
+
+                    <rect x="256" y="164" width="168" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="340" y="188" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">Netlify</text>
+                    <text x="340" y="206" font-size="11.5" fill="#5c6478">serves the app</text>
+
+                    <rect x="560" y="164" width="168" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="644" y="188" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">Cloudflare</text>
+                    <text x="644" y="206" font-size="11.5" fill="#5c6478">domain, human check</text>
+
+                    <rect x="344" y="264" width="296" height="72" rx="8" fill="rgba(237,84,7,0.10)" stroke="#ed5407" stroke-width="2"/>
+                    <text x="492" y="288" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">Supabase</text>
+                    <text x="492" y="306" font-size="11.5" fill="#1a2333">database, sign-in, server functions</text>
+                    <text x="492" y="322" font-size="11.5" fill="#1a2333">holds every secret key</text>
+
+                    <rect x="268" y="396" width="140" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="338" y="420" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">Google Gemini</text>
+                    <text x="338" y="438" font-size="11.5" fill="#5c6478">AI inside the app</text>
+
+                    <rect x="422" y="396" width="140" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="492" y="420" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">Razorpay</text>
+                    <text x="492" y="438" font-size="11.5" fill="#5c6478">payments</text>
+
+                    <rect x="576" y="396" width="140" height="56" rx="8" fill="#fff" stroke="#d8d0c0"/>
+                    <text x="646" y="420" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#0a1c3d">Helpers</text>
+                    <text x="646" y="438" font-size="11.5" fill="#5c6478">maps, email, push</text>
+
+                    <g fill="none" stroke="#8a90a0" stroke-width="1.25">
+                        <path d="M120 116V164" marker-end="url(#stack-arrow)"/>
+                        <path d="M120 220V260" marker-end="url(#stack-arrow)"/>
+                        <path d="M200 288H232V192H256" marker-end="url(#stack-arrow)"/>
+                        <path d="M400 116V140H340V164" marker-end="url(#stack-arrow)"/>
+                        <path d="M584 116V140H644V164" marker-end="url(#stack-arrow)"/>
+                        <path d="M492 116V264" marker-end="url(#stack-arrow)"/>
+                        <path d="M492 336V368"/>
+                        <path d="M338 368H646"/>
+                        <path d="M338 368V396" marker-end="url(#stack-arrow)"/>
+                        <path d="M492 368V396" marker-end="url(#stack-arrow)"/>
+                        <path d="M646 368V396" marker-end="url(#stack-arrow)"/>
+                    </g>
+                    <text x="340" y="240" font-size="11.5" fill="#8a90a0">push to main goes live</text>
+                    <text x="502" y="250" text-anchor="start" font-size="11.5" fill="#8a90a0">every data and AI request</text>
+                </g>
+            </svg>
+            </div>
+            <figcaption>Phones load the app from Netlify and send every data and AI request to Supabase. Supabase holds the keys and calls the outside services, so no secret ever sits on a phone.</figcaption>
+        </figure>
+
+        <h3 class="sub-head">What each piece does</h3>
+        <div class="build-grid">
+            <div class="build-card"><span class="tag">Hosting</span><h3>Netlify</h3><p>Serves the app at buddy.futuretalksindia.com. A push to the main branch goes live.</p></div>
+            <div class="build-card"><span class="tag">Domain</span><h3>Cloudflare</h3><p>Points the domain at the app and runs the quick human check at sign-up.</p></div>
+            <div class="build-card"><span class="tag">Backend</span><h3>Supabase</h3><p>The database, sign-in and small server functions. Every secret key lives here, never on a phone.</p></div>
+            <div class="build-card"><span class="tag">AI in the app</span><h3>Google Gemini</h3><p>Powers the Buddy chat, suggestions, and reading receipts and bookings. A fast, low-cost model with a cap on use.</p></div>
+            <div class="build-card"><span class="tag">Payments</span><h3>Razorpay</h3><p>Premium checkout, with every payment confirmed on the server before anything unlocks.</p></div>
+            <div class="build-card"><span class="tag">Helpers</span><h3>Maps, email and push</h3><p>Google Maps for nearby places and routes, email alerts for support requests, and notifications on the phone.</p></div>
+            <div class="build-card"><span class="tag">Builder</span><h3>Claude Code</h3><p>Wrote almost all of Buddy's code, one plain-English instruction at a time.</p></div>
+            <div class="build-card"><span class="tag">Reviewer</span><h3>ChatGPT</h3><p>Sharpened the prompts and gave a second opinion on what came back.</p></div>
+        </div>
+
+        <h3 class="sub-head">The build, in order</h3>
+        <ol class="build-steps">
+            <li><span class="when">Mid 2026</span><b>One web page and a real trip.</b> The first Buddy was a single page, tested on an actual group trip before it had a proper database.</li>
+            <li><span class="when">July 2026</span><b>Real foundations.</b> The code moved into GitHub and the data into Supabase. The server, not the phone, now decides who owns a trip, who can join with a code, and how to get back in on a new phone.</li>
+            <li><span class="when">August 2026</span><b>Measure, then charge.</b> A simple funnel to see where people drop off, photo storage, Premium checkout through Razorpay, and the first AI feature on Gemini.</li>
+            <li><span class="when">September 2026</span><b>Keys off the phone.</b> The first receipt scanner called the AI straight from the browser. Every AI call moved behind the server, on a single AI provider, and the site only rebuilds when something visible changes.</li>
+            <li><span class="when">October to November 2026</span><b>Breadth.</b> A daily local brief, nearby places, reminders, a trip inbox, game night and money tools.</li>
+            <li><span class="when">Now</span><b>A companion.</b> Buddy Memory: a private memory for each person, behind the Buddy mascot.</li>
+        </ol>
+
+        <h3 class="sub-head">What we'd tell another builder</h3>
+        <div class="ip-grid">
+            <div class="ip-card"><div class="idx"><span>01</span></div><h3>Ship to a real trip first</h3><p>Real people on a real trip teach you more than any database design.</p></div>
+            <div class="ip-card"><div class="idx"><span>02</span></div><h3>Keep keys off the phone</h3><p>Anything secret runs on the server. That one step turns a demo into a product.</p></div>
+            <div class="ip-card"><div class="idx"><span>03</span></div><h3>The builder and the runtime can differ</h3><p>Pick the AI that builds for skill, and the AI that runs for cost at scale.</p></div>
+            <div class="ip-card"><div class="idx"><span>04</span></div><h3>Free first, paid as a fallback</h3><p>Simple matching answers the common questions. The model steps in only when it has to.</p></div>
+            <div class="ip-card"><div class="idx"><span>05</span></div><h3>Let the server decide who owns what</h3><p>Ownership, joining and recovery checked on the server keep shared links safe.</p></div>
+            <div class="ip-card"><div class="idx"><span>06</span></div><h3>Measure before you charge</h3><p>Put the funnel in before the price, and let real use decide what is worth paying for.</p></div>
         </div>
     </section>
 
